@@ -116,12 +116,12 @@ def main():
     combined["text"] = combined["text"].astype(str).apply(clean_text)
     combined["label"] = combined["label"].apply(normalize_label)
 
-    print("✅ Total samples after cleaning:", combined.shape)
-    print("✅ Label distribution:\n", combined["label"].value_counts())
+    print(" Total samples after cleaning:", combined.shape)
+    print(" Label distribution:\n", combined["label"].value_counts())
 
     # --- Save full cleaned dataset (for baseline models) ---
     combined.to_csv(os.path.join(PROCESSED_DIR, "sarcasm_cleaned.csv"), index=False)
-    print("💾 Saved full cleaned dataset -> data/processed/sarcasm_cleaned.csv")
+    print(" Saved full cleaned dataset -> data/processed/sarcasm_cleaned.csv")
 
     # --- Train/Val Split ---
     X = combined["text"].values
@@ -170,7 +170,7 @@ def main():
     pd.DataFrame({"text": X_train_raw[:200], "label": y_train[:200]}).to_csv(os.path.join(PROCESSED_DIR, "train_sample.csv"), index=False)
     pd.DataFrame({"text": X_val_raw[:200], "label": y_val[:200]}).to_csv(os.path.join(PROCESSED_DIR, "val_sample.csv"), index=False)
 
-    print("✅ Preprocessing complete. Artifacts saved to:", ARTIFACTS_DIR)
+    print(" Preprocessing complete. Artifacts saved to:", ARTIFACTS_DIR)
 
 
 # ---------- Utility Loader ----------

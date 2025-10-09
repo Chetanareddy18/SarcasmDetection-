@@ -1,71 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarcasm Detector</title>
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f2f2f2;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .container {
-      background: white;
-      padding: 30px 40px;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      text-align: center;
-      width: 400px;
-    }
-    h1 { margin-bottom: 20px; color: #444; }
-    textarea {
-      width: 100%;
-      height: 120px;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      font-size: 16px;
-      resize: none;
-    }
-    button {
-      margin-top: 15px;
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    button:hover { background-color: #45a049; }
-    .result {
-      margin-top: 20px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Sarcasm Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div class="container">
-    <h1>🧠 Sarcasm Detection</h1>
-    <form method="POST" action="/predict">
-      <textarea name="text" placeholder="Type a sentence...">{{ input_text or '' }}</textarea>
-      <br>
-      <button type="submit">Detect</button>
-    </form>
-    {% if prediction %}
-    <div class="result">
-      <p><strong>Prediction:</strong> {{ prediction }}</p>
-      <p><strong>Confidence:</strong> {{ score }}</p>
+    <div class="container">
+        <h1>🤖 Sarcasm Detection</h1>
+        <p class="subtitle">Enter a sentence to detect sarcasm!</p>
+
+        <textarea id="inputText" placeholder="Type something..."></textarea>
+        <button onclick="analyze()">Analyze</button>
+
+        <div id="resultBox" class="hidden">
+            <h2>Result:</h2>
+            <p id="resultText"></p>
+        </div>
     </div>
-    {% endif %}
-  </div>
+
+    <script>
+        async function analyze() {
+            const text = document.getElementById('inputText').value.trim();
+            const resultBox = document.getElementById('resultBox');
+            const resultText = document.getElementById('resultText');
+
+            if (!text) {
+                resultText.innerText = "⚠️ Please enter text!";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            resultText.innerText = "⏳ Analyzing...";
+            resultBox.classList.remove('hidden');
+
+            const res = await fetch('/predict', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ text })
+            });
+
+            const data = await res.json();
+            if (data.response) {
+                resultText.innerText = data.response;
+            } else {
+                resultText.innerText = "❌ " + (data.error || "Something went wrong!");
+            }
+        }
+    </script>
 </body>
 </html>
