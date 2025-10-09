@@ -25,3 +25,8 @@ desktop.ini
 
 # VS Code
 .vscode/
+# Ignore model weights
+artifacts/*.h5
+artifacts/*.pkl
+*.h5
+*.pkl
