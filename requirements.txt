@@ -1,0 +1,17 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+nltk
+regex
+tensorflow==2.15.0
+torch
+transformers
+datasets
+joblib
+lime
+fastapi
+uvicorn
+jupyter
