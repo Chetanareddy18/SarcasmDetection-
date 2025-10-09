@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+ENV/
+env/
+.ipynb_checkpoints
+.DS_Store
+
+# Artifacts & models
+artifacts/
+models/*.h5
+models/*.keras
+*.pkl
+*.png
+*.csv
+*.json
+
+# System files
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
