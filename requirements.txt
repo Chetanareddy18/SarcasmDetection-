@@ -15,3 +15,15 @@ lime
 fastapi
 uvicorn
 jupyter
+tensorflow
+keras
+numpy
+pandas
+scikit-learn
+nltk
+flask
+matplotlib
+seaborn
+lime
+shap
+
